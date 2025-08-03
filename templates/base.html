@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Final Exam{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Final Exam CT519 พีระภัทร์ ผาสุข</h1>
+        <nav>
+            <a href="/">หน้าหลัก</a> |
+            <a href="/about">เกี่ยวกับฉัน</a> |
+            <a href="/myresearch">งานวิจัยของฉัน</a> |
+            <a href="/reference">จัดการข้อมูลอ้างอิง</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 {{ name }} | {{ student_id }}</p>
+    </footer>
+</body>
+</html>

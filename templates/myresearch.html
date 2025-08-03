@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}งานวิจัยของฉัน{% endblock %}
+
+{% block content %}
+    <h2>แนวทางงานวิจัยของฉัน</h2>
+    <p>{{ research_summary }}</p>
+
+    <h3>รายการอ้างอิง (Reference)</h3>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ชื่อเปเปอร์งานวิจัย</th>
+                <th>ลิงก์ไฟล์ PDF</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if references %}
+                {% for ref in references %}
+                <tr>
+                    <td>{{ ref.title }}</td>
+                    <td><a href="{{ ref.pdf_link }}" target="_blank">คลิกเพื่ออ่าน</a></td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="2">ไม่มีรายการอ้างอิง</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+{% endblock %}

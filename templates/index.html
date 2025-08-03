@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}หน้าหลัก{% endblock %}
+
+{% block content %}
+    <h2>ยินดีต้อนรับสู่ Final Exam Web Application</h2>
+    <p>เว็บไซต์นี้จัดทำขึ้นเพื่อแสดงผลงานในรายวิชา CT519 Cloud Computing </p>
+
+    <h3>ข้อมูลนักศึกษา</h3>
+    <ul>
+        <li><strong>ชื่อ-นามสกุล:</strong> {{ name }}</li>
+        <li><strong>รหัส:</strong> {{ student_id }}</li>
+        <li><strong>GitHub:</strong> <a href="{{ github_url }}">{{ github_url }}</a></li>
+    </ul>
+{% endblock %}

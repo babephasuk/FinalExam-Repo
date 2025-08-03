@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}จัดการข้อมูลอ้างอิง{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Final Exam Web Application</h1>
+        <nav>
+            <a href="/">หน้าหลัก</a> |
+            <a href="/about">เกี่ยวกับฉัน</a> |
+            <a href="/myresearch">งานวิจัยของฉัน</a> |
+            <a href="/reference">จัดการข้อมูลอ้างอิง</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <h2>เพิ่มรายการอ้างอิงใหม่</h2>
+        <form action="{{ url_for('reference_crud') }}" method="post">
+            <input type="hidden" name="action" value="add">
+            <label for="title_add">ชื่อเปเปอร์ (IEEE format):</label><br>
+            <input type="text" id="title_add" name="title" required><br><br>
+            <label for="pdf_link_add">ลิงก์ PDF:</label><br>
+            <input type="url" id="pdf_link_add" name="pdf_link" required><br><br>
+            <button type="submit">เพิ่ม</button>
+        </form>
+
+        <hr>
+
+        <h2>รายการอ้างอิงที่มีอยู่</h2>
+        {% if references %}
+        <table border="1" cellpadding="10" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>ชื่อเปเปอร์</th>
+                    <th>ลิงก์ PDF</th>
+                    <th>จัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ref in references %}
+                <tr id="row-{{ ref._id }}">
+                    <td>{{ ref.title }}</td>
+                    <td><a href="{{ ref.pdf_link }}" target="_blank">ดู PDF</a></td>
+                    <td>
+                        <div class="button-container">
+                            <form action="{{ url_for('reference_crud') }}" method="post" style="display:inline;">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="ref_id" value="{{ ref._id }}">
+                                <button type="submit" onclick="return confirm('คุณแน่ใจหรือไม่ที่จะลบรายการนี้?');">ลบ</button>
+                            </form>
+                            <button onclick="toggleEditForm('{{ ref._id }}', '{{ ref.title }}', '{{ ref.pdf_link }}')">แก้ไข</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr id="edit-form-{{ ref._id }}" style="display:none;">
+                    <td colspan="3">
+                        <h3>แก้ไขข้อมูล</h3>
+                        <form action="{{ url_for('reference_crud') }}" method="post">
+                            <input type="hidden" name="action" value="edit">
+                            <input type="hidden" name="ref_id" value="{{ ref._id }}">
+                            <label>ชื่อเปเปอร์:</label><br>
+                            <input type="text" name="title" value="{{ ref.title }}" required><br><br>
+                            <label>ลิงก์ PDF:</label><br>
+                            <input type="url" name="pdf_link" value="{{ ref.pdf_link }}" required><br><br>
+                            <button type="submit">บันทึก</button>
+                            <button type="button" onclick="toggleEditForm('{{ ref._id }}')">ยกเลิก</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>ยังไม่มีรายการอ้างอิงในฐานข้อมูล</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 {{ name }} | {{ student_id }}</p>
+    </footer>
+
+    <script>
+        function toggleEditForm(refId, title, pdfLink) {
+            var editFormRow = document.getElementById('edit-form-' + refId);
+            var currentRow = document.getElementById('row-' + refId);
+
+            if (editFormRow.style.display === 'none') {
+                editFormRow.style.display = '';
+                currentRow.style.display = 'none';
+            } else {
+                editFormRow.style.display = 'none';
+                currentRow.style.display = '';
+            }
+        }
+    </script>
+</body>
+</html>
